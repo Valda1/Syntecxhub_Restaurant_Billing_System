@@ -1,23 +1,51 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class Order {
     private int orderID;
-    private String menuItem;
-    private double price;
+    private ArrayList<OrderedItem> orderedItems;
+    private double totalPrice;
 
-    public Order(int orderID, String menuItem, double price){
+    public Order(int orderID) {
         this.orderID = orderID;
-        this.menuItem = menuItem;
-        this.price = price;
+        this.orderedItems = new ArrayList<>();
     }
 
-    public void setOrderID(int orderID){
+    public void makeOrder(ArrayList<Item> menuItems){
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("What would you like to order?");
+        String orderedItem = scanner.nextLine();
+        System.out.println("How many of this menu item would you like to order?");
+        int quantity = scanner.nextInt();
+
+        boolean found = false;
+
+        for (Item item : menuItems){
+            if(item.getName().equalsIgnoreCase(orderedItem)){
+                found = true;
+
+                OrderedItem orderItem = new OrderedItem(item, quantity);
+                orderedItems.add(orderItem);
+
+                System.out.println("Item successfully added to your order!");
+
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Sorry, this item is not in our menu!");
+        }
+
+
+    }
+
+    /*public void setOrderID(int orderID){
         this.orderID = orderID;
     }
 
-    public void setMenuItem(String menuItem){
-        this.menuItem = menuItem;
-    }
-
-    public void setPrice(double price){
+    public void setTotalPrice(double totalPrice){
         this.price = price;
     }
 
@@ -25,12 +53,10 @@ public class Order {
         return orderID;
     }
 
-    public String getManuItem(){
-        return menuItem;
-    }
+    public double getTotalPrice(){
+        return totalPrice;
+    }*/
 
-    public double getPrice(){
-        return price;
-    }
+        
     
 }
