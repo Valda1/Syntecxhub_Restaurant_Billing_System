@@ -58,6 +58,15 @@ public class Bill {
         tax = priceAfterTax - priceBeforeTax;
     }
 
+    public void displayBill() {
+        System.out.println("\n---------- YOUR BILL ----------");
 
+        System.out.printf("Price before tax: EUR %.2f%n", priceBeforeTax);
+        System.out.printf("Tax (21%%):        EUR %.2f%n", tax);
+        System.out.println("-------------------------------");
+        System.out.printf("Total to pay:      EUR %.2f%n", priceAfterTax);
+
+        System.out.println("-------------------------------");
+}
     
 }
