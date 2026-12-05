@@ -4,12 +4,16 @@ public class Bill {
     private double tax;
     private double priceAfterTax;
 
-    public Bill(int billID, double priceBeforeTax, double tax, double priceAferTax){
+    /*public Bill(int billID, double priceBeforeTax, double tax, double priceAferTax){
         this.billID = billID;
         this.priceBeforeTax = priceBeforeTax;
         this.tax = tax;
         this.priceAfterTax = priceAferTax; 
-    }
+    }*/
+
+    /*public Bill(int billID){
+        this.billID = billID;
+    }*/
 
     public void setBillID(int billID){
         this.billID = billID;
@@ -42,5 +46,18 @@ public class Bill {
     public double getPriceAfterTax(){
         return priceAfterTax;
     }
+
+    public void calculateBill(Order order){
+        priceAfterTax = 0;
+
+        for(OrderedItem item : order.getOrderedItems()){
+            priceAfterTax += item.getOrderedItem().getPrice() * item.getQuantity();
+        }
+
+        priceBeforeTax = priceAfterTax / 1.21;
+        tax = priceAfterTax - priceBeforeTax;
+    }
+
+
     
 }
