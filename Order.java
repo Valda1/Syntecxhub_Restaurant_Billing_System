@@ -19,9 +19,26 @@ public class Order {
                 System.out.print("Please enter a menu item! ");
                 continue;
             }
-            System.out.println("How many of this menu item would you like to order?");
-            int quantity = scanner.nextInt();
-            scanner.nextLine(); //To consume the leftover newline
+
+            int quantity = 0;
+            boolean validQuantity = false;
+
+            while(!validQuantity){
+                System.out.println("How many of this menu item would you like to order?");
+                String quantityInput = scanner.nextLine().trim();
+
+                try{
+                    quantity = Integer.parseInt(quantityInput);
+
+                    if(quantity > 0){
+                        validQuantity = true;
+                    }else{
+                        System.out.println("Quantity must be greater than 0.");
+                    }
+                }catch(NumberFormatException e){
+                    System.out.println("Invalid input! Please enter a whole number.");
+                }
+            }
 
             boolean found = false;
 
