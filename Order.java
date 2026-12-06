@@ -50,20 +50,27 @@ public class Order {
                             orderedItems.add(orderItem);
                             System.out.println("Item successfully added to your order!");
                             System.out.println(" ");
-                            System.out.println("Would you like to order something else? y/n");
-                            String choice = scanner.nextLine();
 
-                            if(choice.equalsIgnoreCase("y")){
-                                continueOrder = true;
-                            }else if(choice.equalsIgnoreCase("n")){
-                                continueOrder = false;
-                                System.out.println("Your order has been accepted!");
-                                myBill.calculateBill(this);
-                                myBill.displayBill();
+                            while(true){
+                                System.out.println("Would you like to order something else? y/n");
+                                String choice = scanner.nextLine();
+
+                                if(choice.equalsIgnoreCase("y")){
+                                    continueOrder = true;
+                                    break;
+                                }else if(choice.equalsIgnoreCase("n")){
+                                    continueOrder = false;
+                                    System.out.println("Your order has been accepted!");
+                                    myBill.calculateBill(this);
+                                    myBill.displayBill();
+                                    break;
+                                }else{
+                                    System.out.println("Invalid choice! Please enter y or n.");
+                                }
+
 
                             }
 
-                            break;
                 
                         }
 
@@ -71,7 +78,7 @@ public class Order {
 
                             if (!found) {
                                 System.out.println("Sorry, this item is not in our menu!");
-                                break;
+                                continue;
                             }
 
             }
