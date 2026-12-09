@@ -21,7 +21,7 @@ public class Main {
     }
 
     public static void displayMenu(ArrayList<Item> menuItems){
-        System.out.println("This is out menu: ");
+        System.out.println("This is our menu: ");
 
         for(Item item : menuItems){
             System.out.println("Item: " + item.getName());
